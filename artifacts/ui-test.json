@@ -1,0 +1,20 @@
+{
+  "what": "MetaMask test of the site's 'Give a leash' flow by a real MetaMask wallet, then the demo agent paying under that delegation",
+  "date": "2026-12-06",
+  "maintainer": "0x4F80B5c475fcEd34fc9A07FfCcF39E1Adc1406bf",
+  "smartAccount": "0x3F4dEe9e8a5b9Dc93c03fE488B022F0929253d84",
+  "mandateId": "0x95c2aa3a4315d6e6d8847ca175e87753e4101655f729b8238c1f65e290084740",
+  "stepsInTheSite": [
+    "Connect MetaMask (Base Sepolia) and deploy the Hybrid smart account through the Smart Accounts Kit factory",
+    "CourtLeash.openMandate from MetaMask (max 1 ahead, our relayer)",
+    "LeashCourt.open_mandate from the same MetaMask account on GenLayer Studio (validators read CourtLeash and confirmed the owner)",
+    "Sign the ERC-7710 delegation in MetaMask: ValueLte 0, ERC20TransferAmount 10 USDC, CourtLeash"
+  ],
+  "afterwards": {
+    "agentPayment": "0x4140d9766f4ce39c51a8dd39f9495328dff3fc900ae2f8bc9633d0d954eeea1a",
+    "agentReport": "0x043cdcde375256e04bf903016e81763c7ce71c303cbbe7dd651cb53a077e6d6d",
+    "ruling": { "genlayerTx": "0x6fd3e75484e7bca0a49f9c9f2dfe3ca77811b36bd8cb18a9c8b6e9d5bdf3406b", "outcome": "CONTINUE" },
+    "relay": "0xfa3be296ddfbc2812dc981c56b35a0d895a0a777e49cfaba4d545b1b2432b0c5"
+  },
+  "caseFile": "https://shortleash-bars26.vercel.app/?mandate=0x95c2aa3a4315d6e6d8847ca175e87753e4101655f729b8238c1f65e290084740#case"
+}

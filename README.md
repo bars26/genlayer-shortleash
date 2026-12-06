@@ -53,6 +53,17 @@ the ruling into an on-chain effect on the delegation.
 End state: CourtLeash `paid 2, reviewed 2, Revoked`; LeashCourt `REVOKED at payment 2`; the smart account keeps the
 remaining 3 USDC. The case file on the site reads all of this live from both chains.
 
+## The MetaMask test
+
+The site's "Give a leash" flow was run end to end with a real MetaMask wallet: deploy the smart account, open the
+mandate on Base, register the terms with the court on GenLayer Studio from the same MetaMask account, sign the
+delegation. The demo agent then paid 2 USDC for PR #1 under that delegation
+([0x4140…ea1a](https://sepolia.basescan.org/tx/0x4140d9766f4ce39c51a8dd39f9495328dff3fc900ae2f8bc9633d0d954eeea1a)),
+the court ruled CONTINUE and the ruling was relayed
+([0xfa3b…b0c5](https://sepolia.basescan.org/tx/0xfa3be296ddfbc2812dc981c56b35a0d895a0a777e49cfaba4d545b1b2432b0c5)).
+Record: [artifacts/ui-test.json](artifacts/ui-test.json) ·
+[its case file](https://shortleash-bars26.vercel.app/?mandate=0x95c2aa3a4315d6e6d8847ca175e87753e4101655f729b8238c1f65e290084740#case).
+
 ## The two contracts
 
 ### CourtLeash (Solidity, Base Sepolia) · [evm/src/CourtLeash.sol](evm/src/CourtLeash.sol)
