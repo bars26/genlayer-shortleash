@@ -1,0 +1,10 @@
+node_modules/
+.next/
+evm/out/
+evm/cache/
+evm/broadcast/
+.env*
+.vercel
+__pycache__/
+.pytest_cache/
+spike/*.json

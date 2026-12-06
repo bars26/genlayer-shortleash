@@ -1,0 +1,8 @@
+{
+  "courtLeash": "0x2cc1be97295e8baf6a87bcb4c054a7b5edb819a4",
+  "courtLeashTx": "0x44a4ec4054065d1f0dfe35a7ee56a2ffe2398b49f021e1f05b84914231bc8652",
+  "delegationManager": "0xdb9B1e94B5b69Df7e401DDbedE43491141047dB3",
+  "chainId": 84532,
+  "leashCourt": "0x28c72eccF42352374697009b8a39FE2EF154DA3A",
+  "leashCourtTx": "0x0dd726c973f330ce76a05c0c245590d67e60e6fdcad96711877a782fc4cdbce4"
+}
