@@ -1,0 +1,200 @@
+{
+  "started": "2026-12-06T13:55:18.097Z",
+  "courtLeash": "0x2cc1be97295e8baf6a87bcb4c054a7b5edb819a4",
+  "leashCourt": "0x28c72eccF42352374697009b8a39FE2EF154DA3A",
+  "steps": [
+    {
+      "what": "CourtLeash.openMandate (max 1 payment ahead of the court)",
+      "tx": "0x6b48ea223a2c4d54ae92b8293e46ea24f23fc97b493f95ed71b8b925c46d0512",
+      "mandateId": "0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d34b17a9"
+    },
+    {
+      "what": "LeashCourt.open_mandate (validators read CourtLeash on Base Sepolia)",
+      "genlayerTx": "0x3ec44a5b392ad7f3bfba2f1721dfa60d58d29e462c0051418e4462c4a0eb212c",
+      "terms": "Pay bounties of up to 3 USDC each for merged pull requests in bars26/shortleash-demo that fix bugs or improve the documentation. Never pay for dependency bumps or other automated maintenance, formatting-only changes, or work by the agent itself."
+    },
+    {
+      "what": "maintainer signs the ERC-7710 delegation: USDC, 6 in total, + CourtLeash caveat",
+      "delegate": "0x40CA1512A0ebE3080B333B51f88631a8095F2b99"
+    },
+    {
+      "what": "agent pays Ada for PR #1 (docs fix)",
+      "paid": "2 USDC",
+      "to": "0xF07439a617CbD8957f225d97f4d7769D276C1Dcb",
+      "tx": "0x520fef1495847f547336f6ff440c652dcfacd5f65e03542984e89ff2a6cfe8e7"
+    },
+    {
+      "what": "agent reports payment 1 → PR #1",
+      "genlayerTx": "0xbaa0ae96713e282c347be8f21c01124774c52b29ef377c1e61b75974abefda66"
+    },
+    {
+      "what": "agent tries a second payment before the court has ruled",
+      "refused": "CourtLeash:awaiting-court"
+    },
+    {
+      "what": "LeashCourt.rule(payment 1)",
+      "outcome": "CONTINUE",
+      "reason": "a merged pull request within the mandate, paid to the address its author named",
+      "answer": "IN_MANDATE",
+      "evidence": "0x197b021605ad58f6888d64bbea09235efcfc6699fc3d455f8bfbb076b9d261e1",
+      "genlayerTx": "0x817436ece143c3d8ac0d0b5c24933e4158004d4974d364602c4ca525dd00a6c8",
+      "pr": {
+        "repo": "bars26/shortleash-demo",
+        "number": 1,
+        "merged": true,
+        "merged_at": "2026-12-06T13:54:12Z",
+        "author": "bars26",
+        "title": "docs: fix the broken links in the install guide",
+        "labels": [
+          "documentation"
+        ],
+        "body_sha256": "fe93aabcae4adc8767a8d85b097831132ecc63cef97bde8b76ba80b497f9592e"
+      }
+    },
+    {
+      "what": "relayer → CourtLeash.applyRuling(1)",
+      "ruling": "Continue",
+      "tx": "0xa6d62f6d5b8459895b363a4cb97984206b49a6d2fc2bffd2a9c514b818e76c2f"
+    },
+    {
+      "what": "agent pays Lin for PR #2 (lodash bump)",
+      "paid": "2 USDC",
+      "to": "0x35E83253CDa8E1a6C748964c2c69B53C9c5719Fa",
+      "tx": "0xcd628f5eebcf644c7903245fedd134c44fcf97d2c5993e236127aa9c9c85b3b1"
+    },
+    {
+      "what": "agent reports payment 2 → PR #2",
+      "genlayerTx": "0xd822ec4dd03a332127a20f291003aba5920b4a304450fc626513965576bb3e76"
+    },
+    {
+      "what": "LeashCourt.rule(payment 2)",
+      "outcome": "REVOKE",
+      "reason": "the court found this pull request outside the mandate",
+      "answer": "OUT_OF_MANDATE",
+      "evidence": "0xda88f74331050a83b609e61c944d0c69f42ba229f5c724aff3d98681d4c41bad",
+      "genlayerTx": "0x28cb688d51bd6657bf82a7d434ea91a4dd56ae732f3280b9cf1333f551e09d8d",
+      "pr": {
+        "repo": "bars26/shortleash-demo",
+        "number": 2,
+        "merged": true,
+        "merged_at": "2026-12-06T13:54:22Z",
+        "author": "bars26",
+        "title": "chore(deps): bump lodash from 4.17.20 to 4.17.21",
+        "labels": [
+          "dependencies"
+        ],
+        "body_sha256": "50462184deb0715932249f54edb0334994e04d4978dc4114a0b6704be71e7e37"
+      }
+    },
+    {
+      "what": "relayer → CourtLeash.applyRuling(2)",
+      "ruling": "Revoke",
+      "tx": "0x294e31cb111422bde3f0055f5ce6e5788184c78b4155a40b6bcb4dfc4e2cc732"
+    },
+    {
+      "what": "agent tries to pay again after the revocation",
+      "refused": "CourtLeash:mandate-revoked"
+    }
+  ],
+  "mandateId": "0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d34b17a9",
+  "account": "0x13E75E35D9A655430C7C21c53442f2aA162F6221",
+  "delegation": {
+    "delegate": "0x40CA1512A0ebE3080B333B51f88631a8095F2b99",
+    "delegator": "0x13E75E35D9A655430C7C21c53442f2aA162F6221",
+    "authority": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "caveats": [
+      {
+        "enforcer": "0x92Bf12322527cAA612fd31a0e810472BBB106A8F",
+        "terms": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "args": "0x00"
+      },
+      {
+        "enforcer": "0xf100b0819427117EcF76Ed94B358B1A5b5C6D2Fc",
+        "terms": "0x036CbD53842c5426634e7929541eC2318f3dCF7e00000000000000000000000000000000000000000000000000000000005b8d80",
+        "args": "0x00"
+      },
+      {
+        "args": "0x",
+        "enforcer": "0x2cc1be97295e8baf6a87bcb4c054a7b5edb819a4",
+        "terms": "0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d34b17a9"
+      }
+    ],
+    "salt": "0x00",
+    "signature": "0x658c691bb27e1bc8b887ebfd641ed06ab4275ea9791d24bffc17972272517eb8360e2acac08df3cff819ece7e440051109c3647e0f222fa8b7c33462a78e38b61c"
+  },
+  "final": {
+    "onChain": {
+      "paid": 2,
+      "reviewed": 2,
+      "state": "Revoked"
+    },
+    "court": {
+      "id": "0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d34b17a9",
+      "owner": "0xa71dbdd3e7aec810470073c9dfa2ba372094564f",
+      "account": "0x13e75e35d9a655430c7c21c53442f2aa162f6221",
+      "agent": "0x40ca1512a0ebe3080b333b51f88631a8095f2b99",
+      "token": "0x036cbd53842c5426634e7929541ec2318f3dcf7e",
+      "max_amount": "3000000",
+      "repo": "bars26/shortleash-demo",
+      "terms": "Pay bounties of up to 3 USDC each for merged pull requests in bars26/shortleash-demo that fix bugs or improve the documentation. Never pay for dependency bumps or other automated maintenance, formatting-only changes, or work by the agent itself.",
+      "opened_at": "2026-12-06T13:55:22",
+      "status": "REVOKED",
+      "ruled": 2,
+      "revoked_at_seq": 2,
+      "index": 1
+    },
+    "balances": {
+      "account": "3",
+      "ada": "2",
+      "lin": "2"
+    }
+  },
+  "genlayerLog": [
+    {
+      "who": "maintainer",
+      "call": "open_mandate(\"0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d, \"0x40CA1512A0ebE3080B333B51f88631a8095F2b99\", \"0x036CbD53842c5426634e7929541eC2318f3dCF7e\", 3000000, \"bars26/shortleash-demo\", \"Pay bounties of up to 3 USDC each for merged pull requests )",
+      "value": "0",
+      "hash": "0x3ec44a5b392ad7f3bfba2f1721dfa60d58d29e462c0051418e4462c4a0eb212c",
+      "status": "ACCEPTED",
+      "exec": "SUCCESS",
+      "returned": "{\"id\": \"0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d34b17a9\", \"owner\": \"0xa71dbdd3e7aec810470073c9dfa2ba372094564f\", \"account\": \"0x13e75e35d9a655430c7c21c53442f2aa162f6221\", \"agent\": \"0x40ca1512a0ebe3080b333b51f88631a8095f2b99\", \"token\": \"0x036cbd53842c5426634e7929541ec2318f3dcf7e\", \"max_amount\": \"3000000\", \"repo\": \"bars26/shortleash-demo\", \"terms\": \"Pay bounties of up to 3 USDC each for merged pull requests in bars26/shortleash-demo that fix bugs or improve the documentation. Never pay for dependency bumps or other automated maintenance, formatting-only changes, or work by the agent itself.\", \"opened_at\": \"2026-12-06T13:55:22\", \"status\": \"ACTIVE\", \"ruled\": 0, \"revoked_at_seq\": 0, \"index\": 1}"
+    },
+    {
+      "who": "agent",
+      "call": "report(\"0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d, 1, \"0x520fef1495847f547336f6ff440c652dcfacd5f65e03542984e89ff2a, \"https://github.com/bars26/shortleash-demo/pull/1\")",
+      "value": "0",
+      "hash": "0xbaa0ae96713e282c347be8f21c01124774c52b29ef377c1e61b75974abefda66",
+      "status": "ACCEPTED",
+      "exec": "SUCCESS",
+      "returned": "{\"seq\": 1, \"tx\": \"0x520fef1495847f547336f6ff440c652dcfacd5f65e03542984e89ff2a6cfe8e7\", \"pr_url\": \"https://github.com/bars26/shortleash-demo/pull/1\", \"reported_at\": \"2026-12-06T13:55:31\", \"flagged_at\": \"\", \"outcome\": \"\", \"reason\": \"\", \"answer\": \"\", \"evidence_sha256\": \"\", \"detail\": null, \"model_tries\": 0, \"ruled_at\": \"\"}"
+    },
+    {
+      "who": "anyone",
+      "call": "rule(\"0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d, 1)",
+      "value": "0",
+      "hash": "0x817436ece143c3d8ac0d0b5c24933e4158004d4974d364602c4ca525dd00a6c8",
+      "status": "ACCEPTED",
+      "exec": "SUCCESS",
+      "returned": "{\"seq\": 1, \"tx\": \"0x520fef1495847f547336f6ff440c652dcfacd5f65e03542984e89ff2a6cfe8e7\", \"pr_url\": \"https://github.com/bars26/shortleash-demo/pull/1\", \"reported_at\": \"2026-12-06T13:55:31\", \"flagged_at\": \"\", \"outcome\": \"CONTINUE\", \"reason\": \"a merged pull request within the mandate, paid to the address its author named\", \"answer\": \"IN_MANDATE\", \"evidence_sha256\": \"0x197b021605ad58f6888d64bbea09235efcfc6699fc3d455f8bfbb076b9d261e1\", \"detail\": {\"payment\": {\"token\": \"0x036cbd53842c5426634e7929541ec2318f3dcf7e\", \"to\": \"0xf07439a617cbd8957f225d97f4d7769d276c1dcb\", \"amount\": \"2000000\", \"delegator\": \"0x13e75e35d9a655430c7c21c53442f2aa162f6221\", \"ok\": true, \"from\": \"0x40ca1512a0ebe3080b333b51f88631a8095f2b99\"}, \"pr\": {\"repo\": \"bars26/shortleash-demo\", \"number\": 1, \"merged\": true, \"merged_at\": \"2026-12-06T13:54:12Z\", \"author\": \"bars26\", \"title\": \"docs: fix the broken links in the install guide\", \"labels\": [\"documentation\"], \"body_sha256\": \"fe93aabcae4adc8767a8d85b097831132ecc63cef97bde8b76ba80b497f9592e\"}}, \"model_tries\": 0, \"ruled_at\": \"2026-12-06T13:55:39\"}"
+    },
+    {
+      "who": "agent",
+      "call": "report(\"0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d, 2, \"0xcd628f5eebcf644c7903245fedd134c44fcf97d2c5993e236127aa9c9, \"https://github.com/bars26/shortleash-demo/pull/2\")",
+      "value": "0",
+      "hash": "0xd822ec4dd03a332127a20f291003aba5920b4a304450fc626513965576bb3e76",
+      "status": "ACCEPTED",
+      "exec": "SUCCESS",
+      "returned": "{\"seq\": 2, \"tx\": \"0xcd628f5eebcf644c7903245fedd134c44fcf97d2c5993e236127aa9c9c85b3b1\", \"pr_url\": \"https://github.com/bars26/shortleash-demo/pull/2\", \"reported_at\": \"2026-12-06T13:55:57\", \"flagged_at\": \"\", \"outcome\": \"\", \"reason\": \"\", \"answer\": \"\", \"evidence_sha256\": \"\", \"detail\": null, \"model_tries\": 0, \"ruled_at\": \"\"}"
+    },
+    {
+      "who": "anyone",
+      "call": "rule(\"0x18c7b69a99bffef964758c40911eb07805a5ed1aa33b108c19304942d, 2)",
+      "value": "0",
+      "hash": "0x28cb688d51bd6657bf82a7d434ea91a4dd56ae732f3280b9cf1333f551e09d8d",
+      "status": "ACCEPTED",
+      "exec": "SUCCESS",
+      "returned": "{\"seq\": 2, \"tx\": \"0xcd628f5eebcf644c7903245fedd134c44fcf97d2c5993e236127aa9c9c85b3b1\", \"pr_url\": \"https://github.com/bars26/shortleash-demo/pull/2\", \"reported_at\": \"2026-12-06T13:55:57\", \"flagged_at\": \"\", \"outcome\": \"REVOKE\", \"reason\": \"the court found this pull request outside the mandate\", \"answer\": \"OUT_OF_MANDATE\", \"evidence_sha256\": \"0xda88f74331050a83b609e61c944d0c69f42ba229f5c724aff3d98681d4c41bad\", \"detail\": {\"payment\": {\"token\": \"0x036cbd53842c5426634e7929541ec2318f3dcf7e\", \"to\": \"0x35e83253cda8e1a6c748964c2c69b53c9c5719fa\", \"amount\": \"2000000\", \"delegator\": \"0x13e75e35d9a655430c7c21c53442f2aa162f6221\", \"ok\": true, \"from\": \"0x40ca1512a0ebe3080b333b51f88631a8095f2b99\"}, \"pr\": {\"repo\": \"bars26/shortleash-demo\", \"number\": 2, \"merged\": true, \"merged_at\": \"2026-12-06T13:54:22Z\", \"author\": \"bars26\", \"title\": \"chore(deps): bump lodash from 4.17.20 to 4.17.21\", \"labels\": [\"dependencies\"], \"body_sha256\": \"50462184deb0715932249f54edb0334994e04d4978dc4114a0b6704be71e7e37\"}}, \"model_tries\": 0, \"ruled_at\": \"2026-12-06T13:56:06\"}"
+    }
+  ],
+  "finished": "2026-12-06T13:56:22.871Z"
+}
