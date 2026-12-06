@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ShortLeash · an agent's MetaMask authority, held by Internet Court</title>
+    <meta name="description" content="A MetaMask delegation lets an AI agent pay from your smart account. Internet Court on GenLayer reviews every payment against your plain-language mandate, and one bad payment ends the agent's authority on-chain." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <header class="top">
+      <a class="brand" href="#"><img src="/favicon.svg" alt="" width="28" height="28" />ShortLeash</a>
+      <nav>
+        <a href="#case">Case file</a>
+        <a href="#grant">Give a leash</a>
+        <a href="#how">How it works</a>
+        <a href="https://github.com/bars26/genlayer-shortleash" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <p class="eyebrow">MetaMask delegation · Internet Court · GenLayer</p>
+        <h1>Let your agent pay.<br /><span>Keep it on a short leash.</span></h1>
+        <p class="lede">
+          A MetaMask delegation lets an AI agent pay bounties from your smart account. Internet Court, running on
+          GenLayer, reviews every payment against the mandate you wrote in plain words. One payment outside it, and
+          the agent's authority ends on Base, enforced by the delegation itself.
+        </p>
+        <ol class="flow">
+          <li><b>1 · MetaMask</b><span>You sign an ERC-7710 delegation: USDC only, a total cap, and the CourtLeash caveat.</span></li>
+          <li><b>2 · Base Sepolia</b><span>CourtLeash logs each payment and keeps the agent at most one payment ahead of the court.</span></li>
+          <li><b>3 · GenLayer</b><span>Validators read the payment on Base and the pull request on GitHub. Code checks the facts; a model judges the mandate.</span></li>
+          <li><b>4 · Back to Base</b><span>The ruling is relayed. Revoke, and every later redemption reverts: <code>CourtLeash:mandate-revoked</code>.</span></li>
+        </ol>
+      </section>
+
+      <section id="case" class="panel">
+        <div class="panel-head">
+          <div>
+            <h2>Case file</h2>
+            <p class="muted">Live from CourtLeash on Base Sepolia and LeashCourt on GenLayer Studio.</p>
+          </div>
+          <label class="pick">Mandate
+            <select id="mandate-pick"></select>
+          </label>
+        </div>
+        <div id="case-body" class="case-body"><p class="muted">Reading both chains…</p></div>
+      </section>
+
+      <section id="grant" class="panel">
+        <h2>Give your agent a leash</h2>
+        <p class="muted">With MetaMask on Base Sepolia. You need a little Base Sepolia ETH for gas; GenLayer Studio fees come from Studio's test faucet.</p>
+        <div id="grant-body" class="grant"></div>
+      </section>
+
+      <section id="how" class="panel how">
+        <h2>How it works</h2>
+        <div class="cols">
+          <div>
+            <h3>What code decides</h3>
+            <ul>
+              <li>The reported transaction is this payment of this mandate (CourtLeash's own log), sent by the agent, from your smart account.</li>
+              <li>The token is the one you allowed, and the amount is within your per-payment limit.</li>
+              <li>The pull request is in your repository, merged, and names the paid address in its description.</li>
+              <li>No pull request is paid twice, and the agent never pays itself or you.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>What the model decides</h3>
+            <ul>
+              <li>Only one question: does this pull request fall within the words of your mandate? IN_MANDATE, OUT_OF_MANDATE or UNCLEAR.</li>
+              <li>Validators must agree on every code-decided fact; an UNCLEAR reading rules nothing.</li>
+              <li>A source that cannot be read gives no ruling, and never revokes. Three UNCLEAR readings in a row revoke: the agent could not show the payment fits.</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Who can do what</h3>
+            <ul>
+              <li><b>You</b> open the mandate, sign the delegation, can revoke at once, and can reinstate after a revocation.</li>
+              <li><b>The agent</b> pays within MetaMask's caps and reports each payment; it cannot run ahead of the court.</li>
+              <li><b>The relayer</b> only brings rulings, in order, once each. It cannot move funds (Internet Court connector pattern B).</li>
+              <li><b>Anyone</b> can ask the court to rule on a reported payment.</li>
+            </ul>
+          </div>
+        </div>
+        <p class="run">Run the whole loop yourself: <code>node scripts/demo.mjs</code>, or give your agent <a href="https://github.com/bars26/genlayer-shortleash/blob/main/SKILL.md" target="_blank" rel="noopener">SKILL.md</a>.</p>
+      </section>
+    </main>
+
+    <footer>
+      <span>Built for the Internet Court Partner Demo Lab with the MetaMask Smart Accounts Kit and GenLayer.</span>
+      <span id="addrs"></span>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

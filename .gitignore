@@ -8,3 +8,4 @@ evm/broadcast/
 __pycache__/
 .pytest_cache/
 spike/*.json
+dist/
