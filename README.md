@@ -10,7 +10,7 @@ Built for the Internet Court **Partner Demo Lab** with **MetaMask** (Smart Accou
 
 - **Live site and case file:** https://shortleash-bars26.vercel.app
 - **Agent skill:** [SKILL.md](SKILL.md)
-- **Demo video:** _(link added on submission)_
+- **Demo video (40 s):** https://youtu.be/rtp7x8DgW7k
 
 ```text
  maintainer ──signs──▶ MetaMask delegation (ERC-7710)
